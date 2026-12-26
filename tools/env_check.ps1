@@ -233,10 +233,14 @@ if ($RunSmoke) {
         Add-Result "Smoke" "smoke_ai.py" "SKIP" "no Python interpreter"
     }
     if (Test-Path -LiteralPath (Join-Path $idaDir "idat.exe")) {
-        $idaOutJson = Join-Path $root "logs\env_check_ida.json"
-        $idaLog = Join-Path $root "logs\env_check_ida.log"
+        $idaWorkDir = Join-Path $root "logs"
+        if (-not (Test-Path -LiteralPath $idaWorkDir)) { $null = New-Item -ItemType Directory -Path $idaWorkDir -Force }
+        $idaWorkExe = Join-Path $idaWorkDir "env_check_ida_smoke.exe"
+        $idaOutJson = Join-Path $idaWorkDir "env_check_ida.json"
+        $idaLog = Join-Path $idaWorkDir "env_check_ida.log"
         try {
-            & (Join-Path $root "tools\ida_batch.ps1") -InputFile (Join-Path $root "training\fixtures\ida_smoke.exe") -OutJson $idaOutJson -LogFile $idaLog | Out-Null
+            Copy-Item -LiteralPath (Join-Path $root "training\fixtures\ida_smoke.exe") -Destination $idaWorkExe -Force
+            & (Join-Path $root "tools\ida_batch.ps1") -InputFile $idaWorkExe -OutJson $idaOutJson -LogFile $idaLog | Out-Null
             if ($LASTEXITCODE -eq 0 -and (Test-Path -LiteralPath $idaOutJson)) { Add-Result "Smoke" "IDA batch" "PASS" "ida_smoke.exe analyzed" }
             else { Add-Result "Smoke" "IDA batch" "FAIL" ("ida_batch.ps1 exit=" + $LASTEXITCODE) }
         } catch {
