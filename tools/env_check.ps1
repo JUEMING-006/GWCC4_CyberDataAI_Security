@@ -92,6 +92,15 @@ if (Test-Path -LiteralPath $skillsRoot) {
 } else {
     Add-Result "Repo" ".dsh/skills" "FAIL" "missing: .dsh/skills"
 }
+$agentsSkillsRoot = Join-Path $root ".agents\skills"
+if (Test-Path -LiteralPath $agentsSkillsRoot) {
+    $agentsSkillDirs = @(Get-ChildItem -LiteralPath $agentsSkillsRoot -Directory | Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName "SKILL.md") })
+    if ($agentsSkillDirs.Count -ge 9) { Add-Result "Repo" ".agents/skills" "PASS" ($agentsSkillDirs.Count.ToString() + " skills with SKILL.md (Codex)") }
+    elseif ($agentsSkillDirs.Count -gt 0) { Add-Result "Repo" ".agents/skills" "WARN" ($agentsSkillDirs.Count.ToString() + " skills found (expected >= 9)") }
+    else { Add-Result "Repo" ".agents/skills" "WARN" "no SKILL.md under .agents/skills (Codex discovery)" }
+} else {
+    Add-Result "Repo" ".agents/skills" "WARN" "missing: .agents/skills (Codex will not auto-discover .dsh/skills)"
+}
 $playbookDir = Join-Path $root "playbooks"
 $playbookCount = 0
 if (Test-Path -LiteralPath $playbookDir) { $playbookCount = @(Get-ChildItem -LiteralPath $playbookDir -File -Filter *.md).Count }

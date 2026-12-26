@@ -52,7 +52,7 @@
 
 详细版本、缺失工具与补充清单见 `tools/tool_inventory.md`；Kali 实测原始输出见 `tools/kali_inventory_actual.txt`。Kali 已确认有 nmap/sqlmap/ffuf/gobuster/Burp/tshark/tcpdump/r2/hashcat 等；**Pwn 工具链已补齐并验证**：gdb 18.1+GEF、pwntools 4.15.1、checksec、ROPgadget、Ropper、one_gadget、patchelf、z3/gmpy2/unicorn/keystone/pyelftools，详见 `tools/pwn_toolchain.md`。
 
-**项目级技能与逆向 MCP（2026-12-25 晚新增）**：`.dsh/skills/` 已接入 `ljagiello/ctf-skills` 核心 9 项（`solve-challenge`、`ctf-web`、`ctf-crypto`、`ctf-reverse`、`ctf-pwn`、`ctf-ai-ml`、`ctf-forensics`、`ctf-misc`、`ctf-writeup`），DSH 已发现并可按需 `skill` 加载；它们是参考资料而非高于本总则的规则。Ghidra 12.2 GUI 运行时 DSH 可用 `mcp__ghidra__load_tools` 加载 `get_metadata`/`get_functions` 等工具；若 Ghidra 未启动，工具调用会失败但不阻塞 DSH，可回退 `tools\ida_batch.ps1`。社区 IDA MCP 仅在隔离环境试点成功（`tools/ida_mcp_pilot.md`），默认仍用 `ida_batch.ps1`。
+**项目级技能与逆向 MCP（2026-12-25 晚新增）**：`.dsh/skills/` 已接入 `ljagiello/ctf-skills` 核心 9 项（`solve-challenge`、`ctf-web`、`ctf-crypto`、`ctf-reverse`、`ctf-pwn`、`ctf-ai-ml`、`ctf-forensics`、`ctf-misc`、`ctf-writeup`），DSH 已发现并可按需 `skill` 加载；**Codex 约定路径 `.agents/skills/` 已放置同一份镜像（178 文件哈希一致，2026-12-26）**，Codex 从仓库根启动会自动发现；它们是参考资料而非高于本总则的规则。Ghidra 12.2 GUI 运行时 DSH 可用 `mcp__ghidra__load_tools` 加载 `get_metadata`/`get_functions` 等工具；若 Ghidra 未启动，工具调用会失败但不阻塞 DSH，可回退 `tools\ida_batch.ps1`。社区 IDA MCP 仅在隔离环境试点成功（`tools/ida_mcp_pilot.md`），默认仍用 `ida_batch.ps1`。
 
 **TSecBench 复盘已落盘（新会话按需读）**：`training/tsecbench_retrospective.md` 记录脱敏方法与失败模式，`playbooks/orchestration.md` 第 12–13 节为“证据优先解题循环”和“候选/判题/平台回执三层分离”，`training/tsecbench_evaluation_protocol.md` 定义 A/B、T1/T2/T3 防记忆污染复测，`state/verification_levels.md` 为内部证据等级看板（不记 Flag 明文）。它们不会改变模型权重，也不会自动注入新会话；新会话做训练/复盘时先读这些文件，且不得把测试题 Flag、Token、Cookie 写入其中。
 

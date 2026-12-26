@@ -169,3 +169,9 @@ SOFTWARE.
 - 主智能体实际调用 `skill("ctf-writeup")`，成功返回技能正文与资源目录 `.dsh/skills/ctf-writeup`，确认按需加载链路可用。
 - `ctf-writeup` 只用于内部草稿/交接；官方要求由队伍真人手写的 CTF Write-up，不能把自动生成稿直接冒充手写最终提交。
 - 其余 8 个技能已发现但未逐一做解题调用验收；正式使用仍须遵守 `AGENTS.md` 的官方规则、目标范围和模型日志要求。
+
+## 9. Codex 镜像 `.agents/skills`（2026-12-26）
+
+- Codex 官方手册的仓库技能约定是 `.agents/skills/`（从当前目录向上扫描到仓库根），个人技能在 `~/.agents/skills/`；Codex **不扫描** `.dsh/skills/`。
+- 因此把 `.dsh/skills/` 的 9 个技能目录原样复制到 `.agents/skills/`，两处各 178 个文件，逐文件 SHA-256 比对 `mismatch=0`。
+- `.dsh/skills/` 保留给 DSH；`.agents/skills/` 供 Codex 自动发现。两处内容保持一致，修改技能时需同步两处。

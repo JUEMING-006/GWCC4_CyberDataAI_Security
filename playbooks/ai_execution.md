@@ -23,7 +23,7 @@
 | 6 | `compliance/llm_reasoning_log_schema.json` 与 `compliance/llm_reasoning_log_template.md` | 大模型调用留痕字段 |
 | 7 | `state/README.md`、`state/verification_levels.md` | 实时状态模板、证据等级 L0–L4 |
 
-方向相关：`.dsh/skills/` 下有 9 个项目级 CTF 技能（`solve-challenge`、`ctf-web`、`ctf-crypto`、`ctf-reverse`、`ctf-pwn`、`ctf-ai-ml`、`ctf-forensics`、`ctf-misc`、`ctf-writeup`）。DSH 从仓库根目录启动会自动发现；其他工具可直接读对应 `SKILL.md`。
+方向相关：`.dsh/skills/`（DSH）与 `.agents/skills/`（Codex）下有同一份 9 个项目级 CTF 技能（`solve-challenge`、`ctf-web`、`ctf-crypto`、`ctf-reverse`、`ctf-pwn`、`ctf-ai-ml`、`ctf-forensics`、`ctf-misc`、`ctf-writeup`）。DSH 从仓库根目录启动读 `.dsh/skills`；Codex 从仓库根启动自动扫描 `.agents/skills`；其他工具可直接读对应 `SKILL.md`。
 
 ## 2. 硬门禁（任何 AI 不得违反）
 

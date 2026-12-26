@@ -22,7 +22,7 @@
 同工作区的新会话可以复用：
 
 - `AGENTS.md`、`README.md` 中的规则、环境和角色约定；
-- `.dsh/skills/` 下的项目级 CTF 技能；
+- `.dsh/skills/`（DSH）与 `.agents/skills/`（Codex）下的项目级 CTF 技能；
 - `playbooks/`、`training/`、`tools/`、`compliance/` 中的方法、脚本和模板。
 
 ## 2. 打包给队友：可以带走的
@@ -30,7 +30,7 @@
 推荐打包以下内容（保留相对目录结构）：
 
 - `AGENTS.md`、`README.md`、`HANDOFF.md`
-- `.dsh/skills/`：项目级 CTF 技能（随工作区目录生效，前提是队友从该目录启动/挂载工作区）
+- `.dsh/skills/` 与 `.agents/skills/`：项目级 CTF 技能（DSH 从根目录启动读前者；Codex 从仓库根启动自动扫描后者）
 - `playbooks/`：尤其是 `orchestration.md` 第 12、14 节
 - `training/`：`tsecbench_retrospective.md`、`tsecbench_bctf2026_retrospective.md`、`tsecbench_evaluation_protocol.md`、`tsecbench_eval_scorecard.csv`、`tsecbench_eval_summary.py` 等
 - `tools/`：`kali_exec.ps1`、`vpn_guard.ps1` 及工具说明/模板
@@ -55,7 +55,7 @@
 | 依赖 | 是否随工作区打包 | 队友需要做什么 |
 |---|---|---|
 | 方法/复盘/检查表/模板 | 是 | 新会话显式读取 `HANDOFF.md` 和入口文件 |
-| `.dsh/skills` 项目技能 | 是 | 从工作区根目录启动/挂载 DSH；确认技能被加载 |
+| `.dsh/skills` / `.agents/skills` 项目技能 | 是 | DSH 从根目录启动读 `.dsh/skills`；Codex 从仓库根启动自动发现 `.agents/skills` |
 | IDA Pro / Ghidra / JDK / Kali VM | 否 | 按 `tools/` 文档在本机安装或配置 |
 | Ghidra MCP、宿主 profile 配置 | 否（属于本机/本 profile） | 按 `tools/ghidra_mcp_setup.md` 重新配置 |
 | Python 第三方包（如逆向/OCR/区块链库） | 否（属于本机环境） | 按脚本依赖在隔离环境安装并烟测 |
@@ -81,7 +81,7 @@ clone 后先在仓库根目录运行一键环境体检（默认本地只读、�
 
 ```powershell
 # 1. 检查项目技能是否存在
-Get-ChildItem .\.dsh\skills
+Get-ChildItem .\.dsh\skills, .\.agents\skills
 
 # 2. 检查复盘和评分模板
 Test-Path .\training\tsecbench_bctf2026_retrospective.md

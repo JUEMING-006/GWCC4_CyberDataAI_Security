@@ -49,7 +49,7 @@
 | **Kali Pwn 工具链** | gdb 18.1+GEF、pwntools 4.15.1、checksec、ROPgadget 7.7、Ropper 1.13.13、one_gadget 2.1.1、patchelf、z3/gmpy2/unicorn/keystone/pyelftools 全部安装；本地 ret2win 实测 `PWNTOOLS_RET2WIN_OK` |
 | **用户 Python AI 栈** | numpy/pandas/scipy/scikit-learn/torch(CPU)/onnxruntime/opencv/sympy/transformers/openai 等可导入 |
 | **Ghidra 12.2 + JDK25 + MCP** | 已升级至 Ghidra12.2 PUBLIC / Temurin JDK25；headless 分析夹具成功；GhidraMCP v7.2.0 扩展+bridge 已装，DSH 通过 `mcp__ghidra__get_metadata`/`get_functions` 实际查询成功；详见 [tools/ghidra_mcp_setup.md](tools/ghidra_mcp_setup.md) |
-| **项目技能包** | `.dsh/skills/` 已接入 `ljagiello/ctf-skills` 核心 9 项，DSH 已发现并成功加载 `ctf-writeup`；详见 [tools/ctf_skills_integration.md](tools/ctf_skills_integration.md) |
+| **项目技能包** | `.dsh/skills/`（DSH）与 `.agents/skills/`（Codex，同一份 9 项镜像）已接入 `ljagiello/ctf-skills` 核心 9 项；DSH 已发现并成功加载 `ctf-writeup`；详见 [tools/ctf_skills_integration.md](tools/ctf_skills_integration.md) |
 | **社区 IDA MCP 试点** | 隔离环境 `idalib-mcp --stdio` 在 IDA9.2 上握手/查询成功；默认仍保留 `ida_batch.ps1`，详见 [tools/ida_mcp_pilot.md](tools/ida_mcp_pilot.md) |
 | **VMware / Kali** | **root 免密 SSH 已配置并验证**：`tools/kali_exec.ps1 -Command "id"` 返回 `uid=0(root)`；已盘点 Kali 内 nmap/sqlmap/ffuf/gobuster/Burp/tshark/tcpdump/r2/hashcat 等 |
 
