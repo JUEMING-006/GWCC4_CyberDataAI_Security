@@ -36,6 +36,7 @@
 | 6 | [writeup_template.md](./writeup_template.md) | 队伍手动编写的逐题 WP 空模板 | 解题时同步记要点；赛末由队员本人整理 |
 | 7 | [incident_log.md](./incident_log.md) | 录制中断、断网、平台异常、电话监督、申诉证据 | 事件发生时立即记；当天复盘；申诉时附证据 |
 | 8 | [qa_digest_2026-12-26.md](./qa_digest_2026-12-26.md) | 第二十届信安赛问题汇总（群答疑表）要点摘录，带原表行号 | 赛前速览；注意属群答疑，非官方正式文件，冲突以官方为准 |
+| 9 | [llm_text_log_quickstart.md](./llm_text_log_quickstart.md) | 推理日志文字留痕速查：三种来源取文字、模板、`tools/llm_log_append.ps1` 用法 | 赛前演练；比赛日每次模型调用后 |
 
 **使用方式**：本目录文件是基线模板和规则索引。比赛时把需要填写的模板**复制到独立的证据工作目录**再填写（目录见 [evidence_naming.md](./evidence_naming.md)），保留本目录原件，避免多人同时改同一文件；`compliance/incident_log.md` 是工作区事件记录入口，可直接在此追加，并同步备份到证据目录 `50_INCIDENTS/`。不要在模板中预填虚假的时间、签名、哈希或回执。
 
