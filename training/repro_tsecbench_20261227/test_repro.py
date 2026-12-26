@@ -2,11 +2,12 @@
 """启动本地仿真靶场并自动验证完整复现链。"""
 import os
 import shutil
-import socket
 import subprocess
 import sys
 import tempfile
 import time
+
+import requests
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -14,14 +15,16 @@ sys.path.insert(0, HERE)
 import exploit_chain  # noqa: E402
 
 
-def wait_port(port, timeout=15):
+def wait_ready(port, path="/", timeout=15):
     t0 = time.time()
     while time.time() - t0 < timeout:
         try:
-            with socket.create_connection(("127.0.0.1", port), timeout=1):
+            r = requests.get("http://127.0.0.1:%d%s" % (port, path), timeout=2)
+            if r.status_code < 500:
                 return True
-        except OSError:
-            time.sleep(0.2)
+        except requests.RequestException:
+            pass
+        time.sleep(0.2)
     return False
 
 
@@ -36,7 +39,7 @@ def main():
         stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
     )
     try:
-        if not wait_port(18081) or not wait_port(18080):
+        if not wait_ready(18081, "/") or not wait_ready(18080, "/api/health"):
             raise RuntimeError("lab servers did not start")
         print("[+] labs started (lfi=18081 panel=18080)")
         print("[+] passwd:", exploit_chain.step1_lfi_passwd("http://127.0.0.1:18081")[:40])

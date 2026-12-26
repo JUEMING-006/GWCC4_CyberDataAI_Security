@@ -9,7 +9,7 @@
 - 平台对账：**63 / 63 题完成，74 / 74 个 Flag 正确**，按回执估算约 **23,000 分**（以平台 `awarded` 逐笔回执为准）。
 - 本轮收尾：`b-01` 4/4、`b-02` 6/6、`c-08` 1/1、`e3-04` 1/1。
 - 所有容器均已 `close`，平台状态全部 `stopped`，无残留运行实例。
-- 原始回执与脚本保存在 `D:\code\CTF\`（例如 `challenges_final.json`、`b01_submit_*.json`、`b02_new_submit_*.json`）。
+- 原始回执与脚本由提交者保存在本机受控目录（未纳入仓库），例如 `challenges_final.json`、`b01_submit_*.json`、`b02_new_submit_*.json`。
 
 ## 2. 学到了什么（技术）
 
@@ -113,7 +113,7 @@
 目录：`training/repro_tsecbench_20261227/`
 
 ```powershell
-cd D:\code\CTF\GWCC4_CyberDataAI_Security\training\repro_tsecbench_20261227
+cd training\repro_tsecbench_20261227
 python test_repro.py
 ```
 
@@ -145,6 +145,6 @@ python test_repro.py
 
 ## 6. 附：本次会话的边界说明
 
-- 本文件只沉淀方法与流程，不含真实凭据；真实回执保存在 `D:\code\CTF\` 的受控证据目录中。
+- 本文件只沉淀方法与流程，不含真实凭据；真实回执保存在提交者本机的受控证据目录中（未纳入仓库）。
 - 本次会话没有对照组，也没有做 T2/T3 变体 A/B，不能据此声称模型能力提升；可确认的是这些检查表与脚本在该题集上有效。
-- 不要将本文件或复现脚本上传 GitHub，除非队长完成脱敏与规则确认。
+- 本文件与复现脚本已脱敏，仅含 `LAB` 假值；后续修改不得写入真实 Flag、口令或凭据。

@@ -5,7 +5,7 @@
 ## 快速运行（已验证）
 
 ```powershell
-cd D:\code\CTF\GWCC4_CyberDataAI_Security\training\repro_tsecbench_20261227
+cd training\repro_tsecbench_20261227
 python test_repro.py
 ```
 
@@ -47,6 +47,6 @@ REPRO_PASS
 
 ## 边界
 
-- 不要将本目录内容上传 GitHub，除非队长完成脱敏与规则确认。
+- 本目录已脱敏，仅含 `LAB` 假值，可用于训练；不得写入真实 Flag、口令或凭据。
 - 不要把 `LAB` 假值当成真实比赛 Flag。
 - 只在你拥有授权的本地/比赛环境运行利用脚本。
