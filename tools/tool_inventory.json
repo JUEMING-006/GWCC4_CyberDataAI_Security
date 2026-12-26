@@ -1,0 +1,84 @@
+{
+  "generated_at": "2026-12-25T20:50:00+08:00",
+  "workspace": "D:\\Users\\jueming\\Desktop\\GWCC4_CyberDataAI_Security",
+  "host": {
+    "ida_pro": {
+      "name": "IDA Pro 9.2",
+      "version": "9.2.25.0718",
+      "gui": "D:\\IDAPRO\\ida.exe",
+      "text_mode": "D:\\IDAPRO\\idat.exe",
+      "status": "verified_headless_functions_and_hexrays_decompile",
+      "adapter": "tools\\ida_batch.ps1"
+    },
+    "ida_free": {"version": "9.5", "path": "D:\\IDA Free 9.5\\ida.exe", "status": "installed_not_tested"},
+    "ghidra": {"version": "12.2 PUBLIC", "path": "D:\\EXE\\Ghidra\\ghidra_12.2_PUBLIC", "headless": "support\\analyzeHeadless.bat", "status": "verified_headless_and_mcp_end_to_end", "launcher": "tools\\ghidra122.ps1", "mcp": {"extension": "GhidraMCP v7.2.0", "bridge": "C:\\Users\\jueming\\.local\\bin\\bridge-mcp-ghidra.exe", "dsh_bundle": "@local/gwcc-ghidra-mcp@1.0.0", "verified": {"MCP_INIT_OK": "ghidra-mcp", "tools_count": 230, "get_metadata": "ida_smoke.exe function_count=115", "get_functions": "check_code decompiled, in_ECX == 0x1337"}, "report": "tools\\ghidra_mcp_setup.md"}, "rollback": {"ghidra": "D:\\EXE\\Ghidra\\ghidra_12.1.4_PUBLIC", "jdk": "D:\\EXE\\env\\jdk-21"}},
+    "jdk": {"version": "25.0.5.1+2 Temurin LTS", "path": "D:\\EXE\\env\\jdk-25\\bin\\java.exe", "rollback": "D:\\EXE\\env\\jdk-21\\bin\\java.exe"},
+    "dsh_project": {"skills_dir": ".dsh\\skills", "skills_loaded": ["solve-challenge","ctf-web","ctf-crypto","ctf-reverse","ctf-pwn","ctf-ai-ml","ctf-forensics","ctf-misc","ctf-writeup"], "skills_source": "ljagiello/ctf-skills MIT", "skills_report": "tools\\ctf_skills_integration.md", "dynamic_skill_verification": "available_skills listed all 9; skill(ctf-writeup) loaded", "ida_mcp_pilot": {"status": "isolated_pilot_success_not_in_default_profile", "version": "ida-pro-mcp main 2.0.0", "report": "tools\\ida_mcp_pilot.md"}},
+    "compiler_debug": {"root": "D:\\EXE\\w64devkit\\bin", "tools": ["gcc", "g++", "gdb", "objdump", "strings", "nm", "unzip"], "status": "gcc_smoke_tested"},
+    "go": {"version": "go1.26.5 windows/amd64", "path": "D:\\EXE\\go\\bin\\go.exe", "on_path": false},
+    "python313": {
+      "path": "%LOCALAPPDATA%\\Programs\\Python\\Python313\\python.exe",
+      "version": "3.13.14",
+      "verified_imports": ["numpy","pandas","scipy","sklearn","torch","onnxruntime","cv2","sympy","cryptography","Crypto","requests","httpx","flask","fastapi","matplotlib","seaborn","joblib","PIL","yaml"],
+      "reported_installed": ["transformers==5.15.0", "openai==2.52.0"],
+      "not_installed": ["xgboost","lightgbm","statsmodels","shap","lime","pwntools","z3-solver","gmpy2","capstone","unicorn","keystone-engine","pefile","pyelftools","lief","frida","r2pipe"],
+      "status": "ai_smoke_pass_3_of_3"
+    },
+    "dsh_python312": {"status": "auxiliary_only", "has": ["numpy","pandas","Pillow","python-docx","python-pptx","pypdf"], "missing": ["sklearn","torch","cryptography","pwntools"]},
+    "browsers": ["Google Chrome", "Mozilla Firefox", "Microsoft Edge"],
+    "other": ["git 2.56", "Node 24.18", "npm", "pnpm", "7-Zip 23.01", "VS Code 1.150", "PyCharm 2026.2", "IntelliJ IDEA 2026.2", "Obsidian", "adb", "sqlite3", "uv"]
+  },
+  "kali": {
+    "hypervisor": "VMware Workstation 17.6.3",
+    "vmx": "D:\\Users\\jueming\\Desktop\\kali-linux-2025.1c-vmware-amd64.vmwarevm\\kali-linux-2025.1c-vmware-amd64.vmx",
+    "running": true,
+    "tools_state": "running",
+    "guest_ip": "192.168.175.129",
+    "network": "NAT",
+    "vcpu": 4,
+    "memory_mb": 2048,
+    "ssh_port_22": "open",
+    "passwordless_ssh": true,
+    "ssh_target": "root@192.168.175.129",
+    "identity_file": "%USERPROFILE%\\.ssh\\gwcc_kali",
+    "guest_packages_verified": true,
+    "guest_python": "3.14.6",
+    "guest_memory_available": "1.2GiB of 1.9GiB at inventory time",
+    "installed_tools": ["nmap 7.95", "masscan", "netcat/nc", "socat", "curl", "wget", "tcpdump 4.99.5", "tshark/Wireshark 4.4.4", "sqlmap 1.9.2", "ffuf 2.1.0-dev", "gobuster", "dirb", "nikto", "whatweb", "httpx", "burpsuite", "python3 3.14.6", "pip 25.0", "objdump", "readelf", "strings", "nm", "radare2/r2 5.9.8", "openssl 3.6.3", "gpg 2.2.46", "hashcat 6.2.6", "john", "hydra", "medusa", "binwalk", "exiftool", "autopsy", "fls", "icat", "git", "7z", "unzip", "xz", "sqlite3"],
+    "guest_python_present": ["cryptography", "sympy", "numpy", "pandas", "scipy", "capstone", "pefile", "requests", "httpx", "flask", "fastapi", "PIL", "matplotlib"],
+    "guest_python_missing": ["Crypto", "sklearn", "torch", "onnxruntime", "frida", "r2pipe", "lief", "cv2", "joblib", "seaborn", "statsmodels"],
+    "guest_binaries_missing": ["lldb", "pwndbg", "peda", "jadx", "apktool", "frida", "jq"],
+    "pwn_toolchain": {
+      "status": "installed_and_verified",
+      "venv": "/opt/gwcc-pwn-venv",
+      "venv_python": "/opt/gwcc-pwn-venv/bin/python",
+      "wrapper": "/usr/local/bin/pwn-python",
+      "python_packages": {"pwntools": "4.15.1", "z3-solver": "5.5.0.0", "gmpy2": "2.3.2", "pyelftools": "0.33", "ROPGadget": "7.7", "unicorn": "2.1.4", "keystone-engine": "0.9.2", "capstone": "5.0.5", "patchelf": "0.19.3.0"},
+      "native_tools": {"gdb": "18.1-3", "gdbserver": "18.1-3", "gef": "/opt/gef.py via /root/.gdbinit", "patchelf": "0.18.0", "ropper": "1.13.13", "one_gadget": "2.1.1", "libc6-dbg": "2.43-9"},
+      "cli_paths": ["/usr/local/bin/pwn", "/usr/local/bin/checksec", "/usr/local/bin/ROPgadget", "/usr/local/bin/z3", "/usr/local/bin/asm", "/usr/local/bin/one_gadget", "/usr/bin/ropper", "/usr/bin/gdb", "/usr/bin/patchelf"],
+      "verification": {"pwntools_ret2win": "PASS win=0x401156 ret=0x401016", "checksec": "PASS Partial RELRO / No canary / NX enabled / No PIE", "ROPgadget": "PASS", "ropper": "PASS", "one_gadget": "PASS glibc 0xe014f", "gdb_gef": "PASS GEF ready, 90 commands", "z3_gmpy2_unicorn_keystone_capstone_pyelftools": "PASS"},
+      "report": "tools\\pwn_toolchain.md",
+      "raw_output": "tools\\pwn_toolchain_check_actual.txt"
+    },
+    "inventory_artifact": "tools\\kali_inventory_actual.txt",
+    "notes": "Automation verified via dedicated root key; password was not stored in workspace."
+  },
+  "gaps": {
+    "p0": ["DONE: Configure Kali SSH key and run tools/kali_inventory.sh", "Test screen/venue recording, hourly segmentation and second-copy backup for >=60 minutes", "Confirm platform URL, scoring/theory, LLM log format with officials", "Test model prompt-output-raw-export-hash pipeline"],
+    "p1": ["Optional Kali: pwndbg (conflicts with GEF), angr, qiling, jadx, apktool, frida", "Optional Windows: pwntools/z3/gmpy2/capstone/unicorn/pefile/pyelftools in isolated venv", "Optional: stabilize community IDA MCP in a persistent isolated venv if interactive idalib is needed", "Windows native Wireshark/tshark optional since Kali has tshark/tcpdump"],
+    "p2": ["xgboost/lightgbm/statsmodels/shap/lime if AI task requires", "x64dbg/WinDbg optional", "SageMath optional"]
+  },
+  "smoke_tests": {
+    "ida_functions": {"status": "PASS", "functions": 21, "found": ["main", "check_code"]},
+    "ida_hexrays": {"status": "PASS", "output": "training\\fixtures\\ida_smoke_decomp.json"},
+    "ai_offline": {"status": "PASS", "checks": "3/3", "repro_digest": "928a2079e9ff086772280bcbff54bf8687bda6c30bce6374d0a95ffd99cd6fb9"},
+    "kali_exec_negative": {"status": "HISTORICAL_EXPECTED_FAILURE_EXIT_255", "reason": "before key configuration"},
+    "kali_exec_positive": {"status": "PASS", "identity": "uid=0(root)", "hostname": "kali", "kernel": "6.12.13-amd64"},
+    "kali_inventory": {"status": "PASS", "exit_code": 0, "output": "tools\\kali_inventory_actual.txt"},
+    "pwn_toolchain": {"status": "PASS", "exit_code": 0, "output": "tools\\pwn_toolchain_check_actual.txt", "pwntools_ret2win": "PASS"},
+    "ghidra122_headless": {"status": "PASS", "exit_code": 0, "analysis_seconds": 17},
+    "ghidra_mcp_dsh": {"status": "PASS", "bridge_tools": 230, "get_metadata": "ida_smoke.exe function_count=115", "get_functions": "check_code decompiled, in_ECX == 0x1337"},
+    "ctf_skills_dynamic": {"status": "PASS", "discovered": 9, "loaded": "ctf-writeup"},
+    "ida_mcp_isolated_pilot": {"status": "PASS", "profile": "readonly list_funcs only", "functions": 81}
+  }
+}

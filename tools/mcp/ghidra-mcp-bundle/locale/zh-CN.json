@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Ghidra MCP（赛前本地逆向）",
+    "description": "连接本机 Ghidra 12.2 + JDK25 的只读/分析 MCP 工具；需要先启动 Ghidra GUI 并打开项目。",
+    "detail": "docs/DETAIL.md"
+  }
+}

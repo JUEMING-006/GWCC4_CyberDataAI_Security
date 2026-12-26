@@ -1,0 +1,404 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:gwcc4:team-internal:llm-reasoning-log:1.0.0",
+  "title": "GWCC4 初赛队伍内部大模型使用与推理分析日志（保守模板，非官方格式）",
+  "description": "队伍自建的保守留痕容器，用于映射现行技术文件‘可使用大模型答题，同时需上传队伍完整推理分析日志文件’的原则性要求。官方格式、字段、上传入口和截止时间截至 2026-12-25 尚未公布，本 Schema 不是官方 Schema。只记录平台实际暴露的输入、输出、工具活动与推理摘要；不可见的隐藏思维链必须标为 not_exposed，绝不猜测、补写或伪造。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "notice",
+    "official_format",
+    "team",
+    "record_window",
+    "fidelity",
+    "compilation",
+    "sessions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0-team-internal"
+    },
+    "notice": {
+      "type": "string",
+      "minLength": 1,
+      "description": "必须保留‘队伍内部保守模板，非官方已公布格式；只记录实际可见内容，不伪造隐藏 CoT’的声明。"
+    },
+    "official_format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reference"],
+      "properties": {
+        "status": {
+          "enum": ["pending_official", "confirmed"],
+          "description": "截至基线核验为 pending_official；只有取得官方格式/字段要求并登记来源后才可改 confirmed。"
+        },
+        "reference": {
+          "type": ["string", "null"],
+          "description": "官方格式/赛务答复的来源、时间与原文位置；未确认时填 null 或‘截至 YYYY-MM-DD 未公布’，不得编造链接。"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"status": {"const": "confirmed"}}
+          },
+          "then": {
+            "properties": {"reference": {"type": "string", "minLength": 1}}
+          }
+        }
+      ]
+    },
+    "team": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["team_name", "registration_id", "members"],
+      "properties": {
+        "team_name": {"type": "string", "minLength": 1},
+        "registration_id": {"type": ["string", "null"]},
+        "members": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {"$ref": "#/$defs/member"},
+          "description": "仅列已报名参赛队员；不列指导教师、未报名学生或非参赛协助者。"
+        }
+      }
+    },
+    "record_window": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["competition_date", "timezone", "started_at", "ended_at"],
+      "properties": {
+        "competition_date": {"const": "2026-12-27"},
+        "timezone": {"const": "Asia/Shanghai"},
+        "started_at": {"$ref": "#/$defs/localDateTime"},
+        "ended_at": {"$ref": "#/$defs/localDateTime"}
+      }
+    },
+    "fidelity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hidden_chain_of_thought_included",
+        "unavailable_content_policy",
+        "completeness_attested",
+        "notes"
+      ],
+      "properties": {
+        "hidden_chain_of_thought_included": {
+          "const": false,
+          "description": "平台未向队伍暴露的隐藏思维链不可能被如实导出；本日志绝不将其声称为已包含。"
+        },
+        "unavailable_content_policy": {
+          "const": "marked_unavailable_never_fabricated"
+        },
+        "completeness_attested": {
+          "const": true,
+          "description": "定稿时由队员逐会话核对后确认：所有已知的比赛相关大模型使用均已登记，实际可见内容无选择性删减。"
+        },
+        "notes": {
+          "type": "string",
+          "description": "可说明平台可见性限制、缺失原始导出的原因等；无则填空字符串。"
+        }
+      }
+    },
+    "compilation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["compiled_at", "compiled_by", "integrity_manifest_path"],
+      "properties": {
+        "compiled_at": {"$ref": "#/$defs/localDateTime"},
+        "compiled_by": {"$ref": "#/$defs/memberId"},
+        "integrity_manifest_path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "相对证据根目录的 SHA-256 清单路径，例如 MANIFEST.sha256；清单生成后再提交，绝不在日志内自指自身哈希。"
+        }
+      }
+    },
+    "sessions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/session"},
+      "description": "按实际发生的比赛相关大模型会话逐项登记；包括失败、重试和被放弃的尝试。没有使用大模型时不应伪造空会话，另按队伍流程留存‘未使用’说明。"
+    }
+  },
+  "$defs": {
+    "localDateTime": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\\.[0-9]{1,6})?\\+08:00$",
+      "format": "date-time",
+      "description": "RFC 3339 北京时间，必须带 +08:00。平台原始时间若为其他时区，另存原始值并换算；不得猜测缺失时间。"
+    },
+    "memberId": {
+      "type": "string",
+      "pattern": "^M[0-9]{2}$",
+      "description": "与报名队员内部编号 M01… 对应，不使用姓名或账号口令。"
+    },
+    "sessionId": {
+      "type": "string",
+      "pattern": "^LLM-[0-9]{8}-[0-9]{6}-M[0-9]{2}-[0-9]{2,}$",
+      "description": "建议 LLM-YYYYMMDD-HHMMSS-Mxx-NN；同一队伍内唯一。"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "member": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["member_id", "name"],
+      "properties": {
+        "member_id": {"$ref": "#/$defs/memberId"},
+        "name": {"type": "string", "minLength": 1},
+        "roles": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["artifact_id", "kind", "relative_path", "sha256", "captured_at"],
+      "properties": {
+        "artifact_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+        "kind": {
+          "enum": [
+            "platform_export",
+            "api_dump",
+            "screenshot",
+            "screen_recording",
+            "input_attachment",
+            "output_attachment",
+            "other"
+          ]
+        },
+        "relative_path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "相对证据根目录的路径；原件保持只读，不改写为规范化日志。"
+        },
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "captured_at": {"$ref": "#/$defs/localDateTime"},
+        "media_type": {"type": ["string", "null"]},
+        "bytes": {"type": "integer", "minimum": 0}
+      }
+    },
+    "platform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "product",
+        "model_display_name",
+        "model_version_or_snapshot",
+        "access_channel",
+        "endpoint_or_url"
+      ],
+      "properties": {
+        "provider": {"type": "string", "minLength": 1},
+        "product": {"type": "string", "minLength": 1},
+        "model_display_name": {"type": "string", "minLength": 1},
+        "model_version_or_snapshot": {
+          "type": ["string", "null"],
+          "description": "只填平台实际显示/返回的版本；看不到则填 null，并在 visibility_notes 说明。"
+        },
+        "access_channel": {
+          "enum": ["web_chat", "desktop_app", "api", "ide_assistant", "cli_agent", "other"]
+        },
+        "endpoint_or_url": {
+          "type": ["string", "null"],
+          "description": "只记实际使用的官方/合法服务地址或产品名；不要记录密码、API Key、Token 或带凭据的 URL。"
+        }
+      }
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "session_id",
+        "member_id",
+        "phase",
+        "started_at",
+        "ended_at",
+        "platform",
+        "purpose",
+        "related_challenge_ids",
+        "parameters",
+        "raw_export_availability",
+        "raw_exports",
+        "reasoning_exposure",
+        "events",
+        "visibility_notes"
+      ],
+      "properties": {
+        "session_id": {"$ref": "#/$defs/sessionId"},
+        "member_id": {"$ref": "#/$defs/memberId"},
+        "phase": {"enum": ["pre_match", "during_match", "post_match"]},
+        "started_at": {"$ref": "#/$defs/localDateTime"},
+        "ended_at": {
+          "oneOf": [{"$ref": "#/$defs/localDateTime"}, {"type": "null"}],
+          "description": "平台未显示结束时间且无法从原始记录确定时可为 null，并写入 visibility_notes；不得猜测。"
+        },
+        "platform": {"$ref": "#/$defs/platform"},
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "description": "真实用途，如题目分析、脚本调试、资料查询、验证；如实记，不夸大或隐藏模型参与。"
+        },
+        "related_challenge_ids": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true,
+          "description": "关联题号；尚未对应具体题目时可空数组并在 purpose 说明。"
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "平台实际显示/API 实际使用的参数（如 temperature、max_tokens、工具开关等）；未知不猜，留空对象并在 visibility_notes 说明。"
+        },
+        "raw_export_availability": {"enum": ["preserved", "not_available"]},
+        "raw_exports": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/artifact"}
+        },
+        "reasoning_exposure": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "captured_event_ids", "hidden_chain_of_thought_included", "statement"],
+          "properties": {
+            "status": {
+              "enum": ["not_exposed", "summary_only", "full_reasoning_exposed", "unknown"],
+              "description": "按平台实际暴露情况选：not_exposed=未向队伍显示/导出内部推理；summary_only=只显示平台提供的摘要；full_reasoning_exposed=平台明确向队伍给出完整推理内容；unknown=确实无法判断。"
+            },
+            "captured_event_ids": {
+              "type": "array",
+              "items": {"type": "string", "pattern": "^E[0-9]{4,}$"},
+              "uniqueItems": true,
+              "description": "仅填本会话中真实捕获的可见推理摘要/暴露推理事件的 event_id，不填最终答案充当推理。"
+            },
+            "hidden_chain_of_thought_included": {"const": false},
+            "statement": {
+              "type": "string",
+              "minLength": 1,
+              "description": "如实说明可见性；不可得时写‘平台未向队伍暴露隐藏思维链，本日志仅含实际可见输入、输出及工具记录’。"
+            }
+          },
+          "allOf": [
+            {
+              "if": {
+                "properties": {"status": {"enum": ["summary_only", "full_reasoning_exposed"]}}
+              },
+              "then": {
+                "properties": {"captured_event_ids": {"minItems": 1}}
+              }
+            },
+            {
+              "if": {
+                "properties": {"status": {"const": "not_exposed"}}
+              },
+              "then": {
+                "properties": {"captured_event_ids": {"maxItems": 0}}
+              }
+            }
+          ]
+        },
+        "events": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/event"},
+          "description": "按实际发生顺序记录本会话的全部可见事件，包括失败、重试、取消、工具调用/返回；不可见的内部推理不虚构为事件。"
+        },
+        "visibility_notes": {
+          "type": "string",
+          "description": "说明平台未显示/未导出的字段、内部工具执行是否可见、结束时间是否可知等；无则填空字符串。"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"raw_export_availability": {"const": "preserved"}}
+          },
+          "then": {
+            "properties": {"raw_exports": {"minItems": 1}}
+          }
+        },
+        {
+          "if": {
+            "properties": {"raw_export_availability": {"const": "not_available"}}
+          },
+          "then": {
+            "properties": {"raw_exports": {"maxItems": 0}}
+          }
+        }
+      ]
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "seq",
+        "timestamp",
+        "kind",
+        "content",
+        "capture_method",
+        "raw_locator"
+      ],
+      "properties": {
+        "event_id": {"type": "string", "pattern": "^E[0-9]{4,}$"},
+        "seq": {"type": "integer", "minimum": 1},
+        "timestamp": {"$ref": "#/$defs/localDateTime"},
+        "kind": {
+          "enum": [
+            "user_input",
+            "visible_instruction",
+            "model_output",
+            "tool_call",
+            "tool_result",
+            "system_event",
+            "error"
+          ]
+        },
+        "channel": {
+          "enum": ["final_answer", "reasoning_summary", "exposed_reasoning", "status_message", "other"],
+          "description": "仅 model_output 必须填：最终答案、平台实际显示的推理摘要、平台明确暴露的完整推理等；不得把最终答案标成推理。"
+        },
+        "content": {
+          "oneOf": [
+            {"type": "string"},
+            {"type": "object"},
+            {"type": "array"}
+          ],
+          "description": "平台实际输入/输出的完整内容。文本逐字保留；工具参数/结果可保留原始 JSON 对象或数组。不要用概括代替完整原文。"
+        },
+        "capture_method": {
+          "enum": ["raw_export", "api_dump", "screen_capture", "manual_copy", "team_record"],
+          "description": "raw_export/api_dump=来自原始导出或接口原始响应；screen_capture=依据截图/录屏；manual_copy=从可见界面人工抄录（可能含录入误差）；team_record=队伍自己的输入或动作。"
+        },
+        "raw_locator": {
+          "type": ["string", "null"],
+          "description": "原始文件相对路径 + JSON Pointer/事件 ID/时间戳等定位；没有原始文件时填 null，不编造。"
+        },
+        "attachments": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/artifact"}
+        },
+        "notes": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"kind": {"const": "model_output"}}
+          },
+          "then": {
+            "required": ["channel"]
+          }
+        }
+      ]
+    }
+  }
+}

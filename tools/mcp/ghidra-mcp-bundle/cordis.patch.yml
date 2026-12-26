@@ -1,0 +1,15 @@
+- insert:
+    - id: gwcc-ghidra-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: ghidra
+        transport: stdio
+        command: 'C:\Users\jueming\.local\bin\bridge-mcp-ghidra.exe'
+        args: ['--transport', 'stdio', '--no-lazy']
+        env:
+          GHIDRA_MCP_URL: 'http://127.0.0.1:8089'
+        failOnStartupError: false
+        toolLoading: on-demand
+        toolCallTimeoutMs: 300000
+        startupTimeoutMs: 30000
+        closeTimeoutMs: 5000

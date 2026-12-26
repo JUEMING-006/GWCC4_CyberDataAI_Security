@@ -1,0 +1,23 @@
+# 本地运行、证据与冻结研究资料：不进 Git
+logs/
+submissions/
+state/*
+!state/README.md
+!state/verification_levels.md
+research/
+
+# 凭证与敏感文件
+*.ovpn
+*.key
+*.pem
+*.p12
+*.pfx
+*.cookie
+*.cookies
+*.token
+.env
+.env.*
+
+# 运行产物
+__pycache__/
+*.pyc

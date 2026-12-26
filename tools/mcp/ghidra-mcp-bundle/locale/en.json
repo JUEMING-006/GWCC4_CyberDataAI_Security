@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Ghidra MCP (local reversing)",
+    "description": "Connects DSH to the local Ghidra 12.2 + JDK25 MCP bridge; start Ghidra GUI with a project first.",
+    "detail": "docs/DETAIL.md"
+  }
+}

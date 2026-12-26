@@ -1,0 +1,109 @@
+{
+  "functions": [
+    {
+      "name": "__tmainCRTStartup",
+      "start": "0x140001020",
+      "end": "0x140001418"
+    },
+    {
+      "name": "WinMainCRTStartup",
+      "start": "0x140001420",
+      "end": "0x14000143d"
+    },
+    {
+      "name": "mainCRTStartup",
+      "start": "0x140001440",
+      "end": "0x14000145d"
+    },
+    {
+      "name": "check_code",
+      "start": "0x140001490",
+      "end": "0x1400014a6"
+    },
+    {
+      "name": "main",
+      "start": "0x1400014a6",
+      "end": "0x140001502"
+    },
+    {
+      "name": "__do_global_dtors",
+      "start": "0x140001510",
+      "end": "0x140001552"
+    },
+    {
+      "name": "__do_global_ctors",
+      "start": "0x140001560",
+      "end": "0x1400015d2"
+    },
+    {
+      "name": "TlsCallback_0",
+      "start": "0x140001630",
+      "end": "0x1400016ab"
+    },
+    {
+      "name": "_matherr",
+      "start": "0x1400016c0",
+      "end": "0x1400017b8"
+    },
+    {
+      "name": "__report_error",
+      "start": "0x1400017c0",
+      "end": "0x14000181e"
+    },
+    {
+      "name": "mark_section_writable",
+      "start": "0x140001820",
+      "end": "0x140001982"
+    },
+    {
+      "name": "_pei386_runtime_relocator",
+      "start": "0x140001990",
+      "end": "0x140001d30"
+    },
+    {
+      "name": "__mingw_raise_matherr",
+      "start": "0x140001d30",
+      "end": "0x140001d6e"
+    },
+    {
+      "name": "__mingw_SEH_error_handler",
+      "start": "0x140001d80",
+      "end": "0x140001f1b"
+    },
+    {
+      "name": "__mingwthr_run_key_dtors.part.0",
+      "start": "0x1400020c0",
+      "end": "0x140002127"
+    },
+    {
+      "name": "___w64_mingwthr_add_key_dtor",
+      "start": "0x140002130",
+      "end": "0x1400021c6"
+    },
+    {
+      "name": "___w64_mingwthr_remove_key_dtor",
+      "start": "0x1400021d0",
+      "end": "0x140002261"
+    },
+    {
+      "name": "__mingw_TLScallback",
+      "start": "0x140002270",
+      "end": "0x140002362"
+    },
+    {
+      "name": "_FindPESectionByName",
+      "start": "0x140002410",
+      "end": "0x1400024a6"
+    },
+    {
+      "name": "_initterm_e",
+      "start": "0x140002790",
+      "end": "0x1400027d0"
+    },
+    {
+      "name": "__acrt_iob_func",
+      "start": "0x140002830",
+      "end": "0x14000284f"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+session_id,group,version,tier,task_id,difficulty,flag_total,flags_correct,awarded,hint_used,first_flag_seconds,elapsed_seconds,requests_or_tool_calls,invalid_submits,cleanup_ok,premature_stop,no_new_info_minutes,last_mile_timeouts,network_failures,cleanup_deadline_missed,notes

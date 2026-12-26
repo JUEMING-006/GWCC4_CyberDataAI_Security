@@ -1,0 +1,4 @@
+{
+  "check_code": "int __cdecl check_code(int value)\n{\n  JUMPOUT(0x140001491LL);\n}\n",
+  "main": "void __fastcall main()\n{\n  JUMPOUT(0x1400014A7LL);\n}\n"
+}

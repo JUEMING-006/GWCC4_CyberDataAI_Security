@@ -1,0 +1,55 @@
+Possible file format: MS-DOS executable (EXE) (D:\IDAPRO\loaders\dos.dll)
+Possible file format: Portable executable for AMD64 (PE) (D:\IDAPRO\loaders\pe.dll)
+
+  bytes   pages size description
+--------- ----- ---- --------------------------------------------
+   524288    64 8192 allocating memory for b-tree...
+   196608    24 8192 allocating memory for virtual array...
+   262144    32 8192 allocating memory for name pointers...
+-----------------------------------------------------------------
+   983040            total memory allocated
+
+Loading file 'D:\Users\jueming\Desktop\GWCC4_CyberDataAI_Security\training\fixtures\ida_smoke_fresh.exe' into database...
+Detected file format: Portable executable for AMD64 (PE)
+Loading processor module D:\IDAPRO\procs\pc.dll for metapc...OK
+Autoanalysis subsystem has been initialized.
+  0. Creating a new segment  (0000000140001000-0000000140003000) ... ... OK
+  1. Creating a new segment  (0000000140003000-0000000140004000) ... ... OK
+  2. Creating a new segment  (0000000140004000-0000000140005000) ... ... OK
+  3. Creating a new segment  (0000000140005000-0000000140006000) ... ... OK
+  4. Creating a new segment  (0000000140006000-0000000140007000) ... ... OK
+  5. Creating a new segment  (0000000140007000-0000000140008000) ... ... OK
+  6. Creating a new segment  (0000000140008000-0000000140009000) ... ... OK
+  7. Creating a new segment  (0000000140009000-000000014000A000) ... ... OK
+Reading imports directory...
+Reading exception directory (.pdata)...
+Applying fixups...
+  8. Creating a new segment  (00000001400082A0-0000000140009000) ... ... OK
+  9. Creating a new segment  (0000000140008170-00000001400082A0) ... ... OK
+DWARF: File "D:\Users\jueming\Desktop\GWCC4_CyberDataAI_Security\training\fixtures\ida_smoke_fresh.exe" contains DWARF information.
+Assuming __fastcall calling convention by default
+//  0. 0000 0002 effalign(0) fda=0 bits=0000 FAILED.real _TBYTE;
+//  1. 0002 0002 effalign(0) fda=0 bits=0000 FAILED.imag _TBYTE;
+//          0000 unpadded_size
+//          0004 effalign(0) sda=0 bits=0000 FAILED struct packalign=0
+
+DWARF: Functions: 2 symbols applied
+DWARF: Globals: 0 symbols applied
+Loading COFF symbols...
+Type library 'mssdk64_win7' loaded. Applying types...
+Types applied to 81 names.
+Plan  FLIRT signature: SEH for vc64 7-14
+Marking typical code sequences...
+Flushing buffers, please wait...ok
+File 'D:\Users\jueming\Desktop\GWCC4_CyberDataAI_Security\training\fixtures\ida_smoke_fresh.exe' has been successfully loaded into the database.
+Flushing buffers, please wait...ok
+Hex-Rays Decompiler plugin has been loaded (v9.2.0.250718)
+  The hotkeys are F5: decompile, Ctrl-F5: decompile all.
+
+  Please check the Edit/Plugins menu for more information.
+Hex-rays version 9.2.0.250718 has been detected, gooMBA plugin ready to use
+IDA is analysing the input file...
+You may start to explore the input file right now.
+IDA_PROBE_OK functions=21
+Flushing buffers, please wait...ok
+Unloading IDP module D:\IDAPRO\procs\pc.dll...
