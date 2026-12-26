@@ -25,6 +25,16 @@
 
 > 只复制**与比赛相关的会话文件**；不要复制 `.credentials.yaml`、`.env`、`auth.json` 等凭证文件。
 
+Codex 会话可直接转成队内文字日志（默认跳过内部 reasoning，只取可见的 user/assistant/工具调用）：
+
+```powershell
+python .\tools\codex_session_to_textlog.py `
+  --session-file "$env:USERPROFILE\.codex\sessions\YYYY\MM\DD\rollout-*.jsonl" `
+  --session-id LLM-20261227-091203-M01-01 --member M01 --out-dir logs\llm_text
+```
+
+然后按第 6 节用 `llm_text_to_normalized.py` 转规范化 JSON 并校验。
+
 ## 3. 每条记录要包含什么
 
 - 时间（北京时间，精确到秒）、使用人（M01–M04）、模型/工具名称与版本
