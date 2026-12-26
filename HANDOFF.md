@@ -9,6 +9,7 @@
 
 ```text
 请先读取本工作区的 AGENTS.md 和 HANDOFF.md，再读取：
+0. playbooks/ai_execution.md（AI 执行手册：硬门禁、执行循环、启动提示词）
 1. training/tsecbench_bctf2026_retrospective.md
 2. playbooks/orchestration.md 第 12 节与第 14 节
 3. training/tsecbench_evaluation_protocol.md

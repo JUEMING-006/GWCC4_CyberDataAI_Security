@@ -16,8 +16,9 @@
 | 1 | [AGENTS.md](AGENTS.md) | 所有智能体的总则：规则红线、环境地图、角色、SOP、证据纪律 |
 | 2 | [比赛情报总览](research/比赛情报总览.md) | 现行官方规则、晋级公式、往届考情、待确认事项 |
 | 3 | [多智能体 8 小时作战手册](playbooks/orchestration.md) | 角色/权限/合并、任务锁、交接卡、15/30/60 分钟节奏、异常降级 |
-| 4 | [工具盘点与缺口](tools/tool_inventory.md) | 本机/Kali/Python 实际可用工具、缺失项与补齐优先级 |
-| 5 | [约 40 小时训练课程表](training/curriculum.md) 与 [评分表](training/rubric.md) | 从现在到开赛的逐小时计划、三场模拟、GO/NO-GO |
+| 4 | [AI 执行手册](playbooks/ai_execution.md) | 队友 AI 会话统一入口：必读顺序、硬门禁、执行循环、可复制的启动提示词 |
+| 5 | [工具盘点与缺口](tools/tool_inventory.md) | 本机/Kali/Python 实际可用工具、缺失项与补齐优先级 |
+| 6 | [约 40 小时训练课程表](training/curriculum.md) 与 [评分表](training/rubric.md) | 从现在到开赛的逐小时计划、三场模拟、GO/NO-GO |
 
 ## 2. 五大方向 Playbook
 
