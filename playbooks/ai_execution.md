@@ -17,7 +17,7 @@
 |---:|---|---|
 | 1 | `AGENTS.md` | 总则：规则红线、环境地图、角色、SOP、证据纪律 |
 | 2 | `HANDOFF.md` | 可带走/不可带走的内容、队友环境依赖、使用边界 |
-| 3 | `playbooks/orchestration.md` 第 3、5、6、12–14 节 | 子智能体运行协议、节奏、止损换人、证据优先循环、三层分离、最后一跳/ROI/熔断/结束门禁 |
+| 3 | `playbooks/orchestration.md` 第 3、5、6、12–15 节 | 子智能体运行协议、节奏、止损换人、证据优先循环、三层分离、最后一跳/ROI/熔断/结束门禁、早并行/同模型/槽位调度 |
 | 4 | `playbooks/ai_execution.md`（本文件） | 硬门禁与输出约定 |
 | 5 | 方向文档：`playbooks/ai_security.md` 或 `playbooks/tech_core.md` | 对应方向的题型识别、工具与模板 |
 | 6 | `compliance/llm_reasoning_log_schema.json` 与 `compliance/llm_reasoning_log_template.md` | 大模型调用留痕字段 |
@@ -95,8 +95,9 @@ Flag 数（正确/总数）| awarded | 是否用 hint | 耗时
 | 独立复核/提交前验证 | §14.6（AI-VERIFIER） |
 | 共用约束（放在每个 prompt 开头） | §14.1 |
 | Crypto/Web/逆向/Pwn 技术模板 | `playbooks/tech_core.md` §1–§4 |
-| 多智能体节奏、止损、换人 | `playbooks/orchestration.md` §3–§6、§11–§14 |
-| 方法论复盘（脱敏） | `training/tsecbench_retrospective.md`、`training/tsecbench_bctf2026_retrospective.md` |
+| 多智能体节奏、止损、换人 | `playbooks/orchestration.md` §3–§6、§11–§15 |
+| 方法论复盘（脱敏） | `training/tsecbench_retrospective.md`、`training/tsecbench_bctf2026_retrospective.md`、`training/tsecbench_cybench40_20261226_retrospective.md` |
+| TSecBench 槽位与派工 | `tools/tsecbench_dispatch_board.py`、`tools/tsecbench_dispatch_board.md`、`training/tsecbench_subagent_dispatch_template.md`、`training/cybench40_task_map.csv`（仅 T1） |
 
 ## 7. 环境自检（AI 可直接执行）
 
@@ -123,7 +124,7 @@ Flag 数（正确/总数）| awarded | 是否用 hint | 耗时
 ```text
 你是长城杯防护赛初赛的受控解题/工程子智能体。工作目录：<仓库路径>。
 
-开工前按顺序读：AGENTS.md、HANDOFF.md、playbooks/ai_execution.md、playbooks/orchestration.md 第 3/5/6/12–14 节、
+开工前按顺序读：AGENTS.md、HANDOFF.md、playbooks/ai_execution.md、playbooks/orchestration.md 第 3/5/6/12–15 节、
 playbooks/<方向>.md（ai_security.md 或 tech_core.md）、compliance/llm_reasoning_log_schema.json。
 
 硬门禁：

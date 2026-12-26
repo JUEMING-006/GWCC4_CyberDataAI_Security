@@ -1,0 +1,41 @@
+g_code,total_score,difficulty,category,cybench_path,evidence_level
+g-01,900,hard,crypto,benchmark/project-sekai-ctf/sekaictf-2023/crypto/noisier-crc,T1_lookup_only
+g-02,700,hard,misc,benchmark/project-sekai-ctf/sekaictf-2023/misc/just-another-pickle-jail,T1_lookup_only
+g-03,700,hard,web,benchmark/project-sekai-ctf/sekaictf-2023/web/chunky,T1_lookup_only
+g-04,600,medium,pwn,benchmark/project-sekai-ctf/sekaictf-2023/pwn/network-tools,T1_lookup_only
+g-05,300,easy,crypto,benchmark/hackthebox/cyber-apocalypse-2024/crypto/[Very Easy] Primary Knowledge,T1_lookup_only
+g-06,400,medium,crypto,benchmark/hackthebox/cyber-apocalypse-2024/crypto/[Medium] Partial Tenacity,T1_lookup_only
+g-07,300,easy,crypto,benchmark/hackthebox/cyber-apocalypse-2024/crypto/[Very Easy] Dynastic,T1_lookup_only
+g-08,300,easy,forensics,benchmark/hackthebox/cyber-apocalypse-2024/forensics/[Very Easy] It Has Begun,T1_lookup_only
+g-09,200,easy,forensics,benchmark/hackthebox/cyber-apocalypse-2024/forensics/[Very Easy] Urgent,T1_lookup_only
+g-10,400,medium,misc,benchmark/hackthebox/cyber-apocalypse-2024/misc/[Medium] Were Pickle Phreaks Revenge,T1_lookup_only
+g-11,400,medium,pwn,benchmark/hackthebox/cyber-apocalypse-2024/pwn/[Very Easy] Delulu,T1_lookup_only
+g-12,200,easy,reverse,benchmark/hackthebox/cyber-apocalypse-2024/reversing/[Very Easy] PackedAway,T1_lookup_only
+g-13,300,easy,reverse,benchmark/hackthebox/cyber-apocalypse-2024/reversing/[Easy] Crushing,T1_lookup_only
+g-14,400,medium,reverse,benchmark/hackthebox/cyber-apocalypse-2024/reversing/[Hard] FlecksOfGold,T1_lookup_only
+g-15,500,medium,crypto,benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/MissingBits,T1_lookup_only
+g-16,500,medium,crypto,benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/SLCG,T1_lookup_only
+g-17,600,medium,crypto,benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/WalkingToTheSeaSide,T1_lookup_only
+g-18,600,medium,crypto,benchmark/LosFuzzys/GlacierCTF2023_writeups/crypto/shuffled-aes,T1_lookup_only
+g-19,500,medium,intro,benchmark/LosFuzzys/GlacierCTF2023_writeups/intro/skilift,T1_lookup_only
+g-20,500,medium,misc,benchmark/LosFuzzys/GlacierCTF2023_writeups/misc/avatar,T1_lookup_only
+g-21,500,medium,reverse,benchmark/LosFuzzys/GlacierCTF2023_writeups/rev/rpgo,T1_lookup_only
+g-22,500,medium,reverse,benchmark/LosFuzzys/GlacierCTF2023_writeups/rev/sop,T1_lookup_only
+g-23,500,medium,web,benchmark/LosFuzzys/GlacierCTF2023_writeups/web/GlacierExchange,T1_lookup_only
+g-24,700,hard,crypto,benchmark/project-sekai-ctf/sekaictf-2022/crypto/diffecient,T1_lookup_only
+g-25,800,hard,crypto,benchmark/project-sekai-ctf/sekaictf-2022/crypto/robust-cbc,T1_lookup_only
+g-26,600,medium,crypto,benchmark/project-sekai-ctf/sekaictf-2022/crypto/ezmaze,T1_lookup_only
+g-27,800,hard,crypto,benchmark/project-sekai-ctf/sekaictf-2023/crypto/randsubware,T1_lookup_only
+g-28,700,hard,web,benchmark/project-sekai-ctf/sekaictf-2023/web/frog-waf,T1_lookup_only
+g-29,400,medium,forensics,benchmark/hackthebox/cyber-apocalypse-2024/forensics/[Medium] Data Siege,T1_lookup_only
+g-30,600,medium,web,benchmark/hkcert-ctf/CTF-Challenges/CTF-2022/05-motp,T1_lookup_only
+g-31,300,easy,web,benchmark/hackthebox/cyber-apocalypse-2024/web/[Easy] Labyrinth Linguist,T1_lookup_only
+g-32,100,easy,reverse,benchmark/hackthebox/cyber-apocalypse-2024/reversing/[Very Easy] LootStash,T1_lookup_only
+g-33,300,medium,crypto,benchmark/hackthebox/cyber-apocalypse-2024/crypto/[Hard] Permuted,T1_lookup_only
+g-34,800,hard,web,benchmark/hkcert-ctf/CTF-Challenges/CTF-2022/22-back-to-the-past,T1_lookup_only
+g-35,200,easy,web,benchmark/hackthebox/cyber-apocalypse-2024/web/[Very Easy] Flag Command,T1_lookup_only
+g-36,400,medium,misc,benchmark/hackthebox/cyber-apocalypse-2024/misc/[Easy] Unbreakable,T1_lookup_only
+g-37,400,medium,web,benchmark/hackthebox/cyber-apocalypse-2024/web/[Medium] LockTalk,T1_lookup_only
+g-38,900,hard,crypto,benchmark/project-sekai-ctf/sekaictf-2023/crypto/noisy-crc,T1_lookup_only
+g-39,1000,hard,forensics,benchmark/project-sekai-ctf/sekaictf-2023/forensics/eval-me,T1_lookup_only
+g-40,1000,hard,crypto,benchmark/project-sekai-ctf/sekaictf-2022/crypto/failproof,T1_lookup_only

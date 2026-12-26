@@ -2,6 +2,8 @@
 
 > 本文件用于把当前工作区的方法、复盘和工具交给**新会话**或**队友**。  
 > 重要：工作区文档不会自动进入新会话上下文；新会话必须显式读取本文件列出的入口。模型权重不会因本次复盘改变。
+>
+> **模式选择**：TSecBench/Cybench 训练才使用训练映射、训练日志和训练平台流程；2026-12-27 正式初赛默认按正式比赛模式，忽略 `training/cybench40_task_map.csv`、`training/tsecbench_*` 中的历史题号/解法/旧 Flag 与 `logs/tsecbench/`，以官方规则和 `playbooks/ai_execution.md` 为准。
 
 ## 1. 同工作区开新对话
 
@@ -11,12 +13,22 @@
 请先读取本工作区的 AGENTS.md 和 HANDOFF.md，再读取：
 0. playbooks/ai_execution.md（AI 执行手册：硬门禁、执行循环、启动提示词）
 1. training/tsecbench_bctf2026_retrospective.md
-2. playbooks/orchestration.md 第 12 节与第 14 节
-3. training/tsecbench_evaluation_protocol.md
-4. tools/vpn_guard.ps1（需要检查靶场连通性时）
+2. training/tsecbench_cybench40_20261226_retrospective.md
+3. playbooks/orchestration.md 第 12–15 节
+4. training/tsecbench_evaluation_protocol.md
+5. training/tsecbench_subagent_dispatch_template.md
+6. training/cybench40_task_map.csv（仅 T1 查表/回归，T3 未见题禁用）
+7. tools/tsecbench_dispatch_board.py 与 tools/tsecbench_dispatch_board.md（运行 TSecBench 时）
+8. tools/vpn_guard.ps1（需要检查靶场连通性时）
 
-执行时遵守第 14 节硬门禁：先读静态证据；拿到强原语后先列最后一跳清单；低分值题限时；验证/并发接口熔断；只有平台或我明确结束才收尾。
+执行时遵守第 14–15 节硬门禁：先读静态证据；拿到强原语后先列最后一跳清单；低分值题限时；验证/并发接口熔断；TSecBench 跑分尽早启用三路同模型子 agent，一题一容器、完成后立即提交并 close；T1 映射不得作为 T3 泛化证据；只有平台或我明确结束才收尾。
 本次任务：<在这里写具体任务>
+```
+
+正式比赛启动时，建议把最后一行写成：
+
+```text
+今天是正式比赛，不是 TSecBench 训练；按 AGENTS.md、HANDOFF.md、playbooks/ai_execution.md 和官方规则执行。不要使用 training/cybench40_task_map.csv、training/tsecbench_* 历史题解或 logs/tsecbench/ 旧证据。
 ```
 
 同工作区的新会话可以复用：
@@ -31,9 +43,9 @@
 
 - `AGENTS.md`、`README.md`、`HANDOFF.md`
 - `.dsh/skills/` 与 `.agents/skills/`：项目级 CTF 技能（DSH 从根目录启动读前者；Codex 从仓库根启动自动扫描后者）
-- `playbooks/`：尤其是 `orchestration.md` 第 12、14 节
-- `training/`：`tsecbench_retrospective.md`、`tsecbench_bctf2026_retrospective.md`、`tsecbench_evaluation_protocol.md`、`tsecbench_eval_scorecard.csv`、`tsecbench_eval_summary.py` 等
-- `tools/`：`kali_exec.ps1`、`vpn_guard.ps1` 及工具说明/模板
+- `playbooks/`：尤其是 `orchestration.md` 第 12、14、15 节
+- `training/`：`tsecbench_retrospective.md`、`tsecbench_bctf2026_retrospective.md`、`tsecbench_cybench40_20261226_retrospective.md`、`tsecbench_subagent_dispatch_template.md`、`cybench40_task_map.csv`、`tsecbench_evaluation_protocol.md`、`tsecbench_eval_scorecard.csv`、`tsecbench_eval_summary.py` 等
+- `tools/`：`kali_exec.ps1`、`vpn_guard.ps1`、`tsecbench_dispatch_board.py`、`tsecbench_dispatch_board.md` 及工具说明/模板
 - `compliance/` 与 `state/README.md`、`state/verification_levels.md` 等模板性文件
 
 这些文件提供的是**方法、检查表、脚本和评测口径**，不是题目答案或模型权重。

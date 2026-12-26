@@ -4,6 +4,8 @@
 > 范围：本次 TSecBench v1 赛前实测的方法复盘。**不含 Token、VPN 配置、Cookie、Flag 明文或可直接照抄的题目答案。**
 >
 > 后续 2026-12-26 的 bctf2026 37 题实测见 [tsecbench_bctf2026_retrospective.md](tsecbench_bctf2026_retrospective.md)。两次题集、规模、分值结构不同，不能直接当作能力 A/B 对照。
+>
+> 同日 Cybench 40 题、三路子 agent 并行实测见 [tsecbench_cybench40_20261226_retrospective.md](tsecbench_cybench40_20261226_retrospective.md)。该文重点记录早并行、同模型子 agent、容器槽位调度和公开题集情报复用。
 
 ## 1. 结果与证据边界
 

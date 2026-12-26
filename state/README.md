@@ -13,3 +13,5 @@
 - `verification_levels.md`：候选/证据等级看板模板（L0 缺测/超时 → L1 工具命中 → L2 候选绑定 → L3 独立判题 → L4 平台回执）；不记录 Flag 明文，用于与 `flag_ledger.csv` 对账。
 
 > 当前为模板状态，比赛日直接填写对应文件；时间线只追加，`commander_state.md` 可按轮整体重写，其余记录改状态时保留时间戳。不要把真实口令、Token、Cookie 写入本目录。
+>
+> 正式比赛开始前确认：`flag_ledger.csv` 仅有表头；`task_queue.md`、`scoreboard.md`、`timeline.md`、`commander_state.md` 不含训练记录；`logs/tsecbench/` 和训练旧 Flag 不进入正式赛证据链或提交物。

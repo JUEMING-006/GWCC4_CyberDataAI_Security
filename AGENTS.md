@@ -10,6 +10,16 @@
 
 ---
 
+## 0. 训练 / 正式比赛模式隔离
+
+- **TSecBench / Cybench 训练模式**：仅当任务明确写明“TSecBench”“跑分”“训练”时启用。此时才使用 `training/tsecbench_*`、`training/cybench40_task_map.csv`、`tools/tsecbench_dispatch_board.py` 和 `logs/tsecbench/`；按对应任务规则执行平台操作与提交。
+- **正式比赛模式**：2026-12-27 初赛及官方赛前彩排默认属于正式比赛模式。以官方现行文件、当日平台公告和裁判通知为准；AI 是否可操作平台、提交或关闭环境，只按官方规则执行，不沿用 TSecBench 训练中的平台 API 权限。
+- 正式比赛不得读取或复用 `training/cybench40_task_map.csv`、`training/tsecbench_*` 中的历史题号、公开解法、旧 Flag、旧实例值或 TSecBench 回执；这些资产只用于训练复盘和 T1 回归。
+- 正式比赛开始时使用干净的 `state/` 看板和新的 `logs/` 证据链；不得把 `logs/tsecbench/` 中的 Token、Cookie、原始响应或 Flag 输出带入正式赛记录、提交物或 Git。
+- 若模式不明确，默认按正式比赛模式处理，并向真人队长确认。
+
+---
+
 ## 1. 权威信息与红线
 
 ### 1.1 规则优先级
@@ -54,7 +64,7 @@
 
 **项目级技能与逆向 MCP（2026-12-25 晚新增）**：`.dsh/skills/` 已接入 `ljagiello/ctf-skills` 核心 9 项（`solve-challenge`、`ctf-web`、`ctf-crypto`、`ctf-reverse`、`ctf-pwn`、`ctf-ai-ml`、`ctf-forensics`、`ctf-misc`、`ctf-writeup`），DSH 已发现并可按需 `skill` 加载；**Codex 约定路径 `.agents/skills/` 已放置同一份镜像（178 文件哈希一致，2026-12-26）**，Codex 从仓库根启动会自动发现；它们是参考资料而非高于本总则的规则。Ghidra 12.2 GUI 运行时 DSH 可用 `mcp__ghidra__load_tools` 加载 `get_metadata`/`get_functions` 等工具；若 Ghidra 未启动，工具调用会失败但不阻塞 DSH，可回退 `tools\ida_batch.ps1`。社区 IDA MCP 仅在隔离环境试点成功（`tools/ida_mcp_pilot.md`），默认仍用 `ida_batch.ps1`。
 
-**TSecBench 复盘已落盘（新会话按需读）**：`training/tsecbench_retrospective.md` 记录脱敏方法与失败模式，`playbooks/orchestration.md` 第 12–13 节为“证据优先解题循环”和“候选/判题/平台回执三层分离”，`training/tsecbench_evaluation_protocol.md` 定义 A/B、T1/T2/T3 防记忆污染复测，`state/verification_levels.md` 为内部证据等级看板（不记 Flag 明文）。它们不会改变模型权重，也不会自动注入新会话；新会话做训练/复盘时先读这些文件，且不得把测试题 Flag、Token、Cookie 写入其中。
+**TSecBench 复盘与调度资产（新会话做跑分/训练/复盘前先读）**：`training/tsecbench_retrospective.md` 记录脱敏方法与失败模式；`training/tsecbench_bctf2026_retrospective.md` 与 `training/tsecbench_cybench40_20261226_retrospective.md` 分别记录两次实测；`playbooks/orchestration.md` 第 12–15 节包含证据优先循环、三层分离、最后一跳/ROI 与早并行/同模型/槽位调度；`training/tsecbench_evaluation_protocol.md` 定义 A/B、T1/T2/T3 防记忆污染复测。调度时先运行 `python tools\tsecbench_dispatch_board.py --policy balanced --limit 12`，并读取 `training/cybench40_task_map.csv`（明确标为 `T1_lookup_only`，不得用于 T3 未见题）与 `training/tsecbench_subagent_dispatch_template.md`。它们不会改变模型权重，也不会自动注入旧对话内容；新会话必须显式读取这些入口，且不得把测试题 Flag、Token、Cookie 写入其中。
 
 ### 2.2 Kali 使用边界
 
