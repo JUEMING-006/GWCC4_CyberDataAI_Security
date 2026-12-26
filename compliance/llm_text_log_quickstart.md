@@ -80,7 +80,18 @@
 ## 6. 收尾（封存前）
 
 1. 把 `logs/llm_text/*` 或 CLI 原始会话文件复制到证据目录 `20_LLM/raw/Mxx/`，原件只读。
-2. 按 `compliance/llm_reasoning_log_schema.json` 汇总成 `20_LLM/normalized/<session_id>.json`（可用 `llm_reasoning_log_template.md` 逐字段填）。
+2. 用转换器把文字日志转成符合 `compliance/llm_reasoning_log_schema.json` 的规范化 JSON（转换后自动用 jsonschema 校验；`--attest` 表示队员已核对日志完整）：
+
+   ```powershell
+   python .\tools\llm_text_to_normalized.py `
+     --text-log logs\llm_text\LLM-20261227-091203-M01-01.jsonl `
+     --out logs\llm_text\LLM-20261227-091203-M01-01.normalized.json `
+     --session-id LLM-20261227-091203-M01-01 --member M01 --member-name "队员姓名" `
+     --team-name "队伍名" --phase during_match --provider DeepSeek --product "DeepSeek Web" `
+     --model "DeepSeek-V3" --purpose "CH-012 附件分析" --challenge CH-012 --attest
+   ```
+
+   通过时输出 `SCHEMA_VALID`；也可用 `llm_reasoning_log_template.md` 人工逐字段填写。
 3. 生成 `MANIFEST.sha256`，原始导出 + 规范化 JSON + 人读稿一起备份。
 4. 按官方最终通知的入口/格式提交，保留回执。
 
