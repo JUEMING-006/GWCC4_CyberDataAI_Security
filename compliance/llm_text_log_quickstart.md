@@ -111,3 +111,20 @@ python .\tools\codex_session_to_textlog.py `
 - 不要只记成功步骤；失败、重试、被放弃的方案也要在。
 - 不要把模型最终答案或事后解释冒充隐藏思维链。
 - 不要在日志里写真实密码、Token、Cookie。
+
+## 8. 比赛版可读导出（交卷/复盘用）
+
+文字日志平时是逐会话分开的；交卷或复盘前，可用导出器合并成一份带封面、概览表和角色标注的可读文档（正文逐条原样渲染，不删减、不改写）：
+
+```powershell
+# 只导出比赛日（按会话 ID 或时间戳匹配 2026-12-27）
+python .\tools\llm_log_export_readable.py --date 20261227 `
+  --out logs\export\LLM_20261227_readable.md --html --team "<队伍名>"
+
+# 导出全部会话
+python .\tools\llm_log_export_readable.py --out logs\export\LLM_all_readable.md --html
+```
+
+- 输出 `.md`（可读、可复制）和 `.html`（浏览器打开或打印为 PDF 更友好）；概览中附每个原始 JSONL 的 SHA-256。
+- `logs/export/` 被 `.gitignore` 忽略，不会进仓库。
+- 这是队内整理稿，**不是官方格式**；原始导出与规范化 JSON 仍按第 6 节保留，可读稿不能替代原始记录。

@@ -404,3 +404,12 @@ python tools\tsecbench_dispatch_board.py --policy balanced --limit 12
 - T3 未见题不得加载 `cybench40_task_map.csv`，也不得提供历史题号、端点名或公开解法路径。
 - `balanced` 权重只是启发式；T2/T3 前先固定规则版本、指标和基线，不得看结果后再调参。
 - 只有 T1 提升时，结论只能是“熟悉题集或流程”；T2/T3 有可重复提升才记为方法有效。
+
+### 15.7 63 题未见题实测补充（2026-12-27）
+
+> 来源：[training/tsecbench_63_20261227_retrospective.md](../training/tsecbench_63_20261227_retrospective.md)。该场 63 题/23000 分与 `cybench40_task_map.csv` 无匹配，按未见题处理；本会话 61/63+2 部分（21740 分），另一会话收尾至 63/63。
+
+- **claim 握手防撞题**：lane 完成一题先回报 root，等 root 确认下一题（或先查共享 claim 记录）再 `start`；root 派题前先看 `dispatch_board` 的 active 列表。本场约 6 次两路同时领同一题（`start` 幂等救场，但浪费槽位）；也已发生 2 次 lane start 已完成题（须立刻 `close` 释放）。
+- **断线恢复**：子 agent 可能因 `application network permission was revoked` 或 `HTTP 400 input_invalid` 中断；用 `followup_task` 重新触发即可，容器保持活跃、无需重新 `start`，lane 从已落盘证据继续。因此证据（notes/脚本）要频繁落盘。
+- **hint 经济学（实测 10%）**：b-03 用 hint 后每 flag `awarded=270`（300×0.9），同一题后续 flag 都按比例扣。仅在多轮 fuzz 后仍无入口、且题分 ≥300 时用；hint 原文记入 notes。
+- **止损换手有效**：a-05、a-03、f2-05 首轮止损后由另一 lane 换角度解出；止损必须保留证据与失败路径。多 Flag 链（b-xx）可部分得分，拿到一个就 submit，整条链通常 30+ 分钟，放在 easy/medium 清空后或固定一路攻坚。

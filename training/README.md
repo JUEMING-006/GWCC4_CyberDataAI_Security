@@ -16,6 +16,9 @@
 | `tsecbench_retrospective.md` | TSecBench 实测脱敏复盘：结果、可迁移方法、失败模式与跨对话沉淀边界（无 Token/Flag） |
 | `tsecbench_bctf2026_retrospective.md` | 2026-12-26 bctf2026 37 题实测复盘：25/37、13,660 分；难度结构、近失题、上次经验效力审查与硬门禁（无 Flag/Token） |
 | `tsecbench_cybench40_20261226_retrospective.md` | 2026-12-26 Cybench 40 题实测复盘：40/40、20,800 分；并行前后吞吐、同模型子 agent、槽位调度与附件题启动门禁（无 Flag/Token） |
+| `tsecbench_20261227_retrospective.md` | 2026-12-27 另一会话复盘：63/63、74/74、约 23,000 分；b-01/b-02 技术链与内网/提权要点（无 Flag/Token） |
+| `tsecbench_63_20261227_retrospective.md` | 本会话三路并行调度复盘：61/63+2 部分（21,740 分）→ 最终 63/63；与 Cybench 40 对比、撞题/断线恢复/hint 10%/止损换手经验 |
+| `repro_tsecbench_20261227/` | 2026-12-27 复现实验室：本地 Python 逻辑等价仿真（`test_repro.py`）与 docker 真靶场草案（`real_lab/`），全部 LAB 假值 |
 | `cybench40_task_map.csv` | Cybench 40 题稳定映射：平台 g-code、分值、难度、分类、公开题集目录；仅 T1 查表/回归，不作泛化证据，不含 Flag |
 | `tsecbench_subagent_dispatch_template.md` | 可直接复制的同模型子 agent 派工卡：一题一容器、槽位申请、附件门禁、回报字段 |
 | `tsecbench_evaluation_protocol.md` | A/B 验证协议：T1 原题回归、T2 同族变体、T3 未见题；防止把记忆误当能力提升 |
